@@ -18,3 +18,4 @@ This is the formal grammar for the current version of Parakeet
 <id>                 ::= <alphabetic char> <string contents>
 <eol>                ::= "\n" | ";"
 ```
+> [BNF Wikipedia Page](https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form)
