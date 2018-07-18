@@ -2,7 +2,7 @@
 This is the formal grammar for the current version of Parakeet
 ```
 <compound statement> ::= <statement> <eol> | <statement> <eol> <compound statement>
-<statement>          ::= <expression> | <assign> | <id>
+<statement>          ::= <expression> | <assign> | <id> | <type declaration>
 <expression>         ::= <term> | <expression> "+" <term> | <expression> "-" <term>
 <term>               ::= <pow> | <term> "*" <pow> | <term> "/" <pow> | <term> "%" <pow>
 <pow>                ::= <factor> | <pow> "^" <factor>
@@ -17,5 +17,7 @@ This is the formal grammar for the current version of Parakeet
 <assign>             ::= "let" <id> "=" <expression>
 <id>                 ::= <alphabetic char> <string contents>
 <eol>                ::= "\n" | ";"
+<type declaration>   ::= <id> ":" <type>
+<type>               ::= "Int" | "Float" | "Char" | "String"
 ```
 > [BNF Wikipedia Page](https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form)
