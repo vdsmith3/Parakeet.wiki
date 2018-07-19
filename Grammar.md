@@ -15,7 +15,9 @@ This is the formal grammar for the current version of Parakeet
 <char>               ::= -- Any Unicode Character --
 <alphabetic char>    ::= -- Any Alphabetic Character --
 <assign>             ::= "let" <id> "=" <expression>
-<id>                 ::= <alphabetic char> <string contents>
+<id>                 ::= <alphabetic char> <id tail>
+<id tail>            ::= "" | <allowed id char> <id tail>
+<allowed id char>    ::= -- Any Unicode Character excluding : --
 <eol>                ::= "\n" | ";"
 <type declaration>   ::= <id> ":" <id>
 ```
