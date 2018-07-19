@@ -17,7 +17,6 @@ This is the formal grammar for the current version of Parakeet
 <assign>             ::= "let" <id> "=" <expression>
 <id>                 ::= <alphabetic char> <string contents>
 <eol>                ::= "\n" | ";"
-<type declaration>   ::= <id> ":" <type>
-<type>               ::= "Int" | "Float" | "Char" | "String"
+<type declaration>   ::= <id> ":" <id>
 ```
 > [BNF Wikipedia Page](https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form)
