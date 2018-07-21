@@ -2,7 +2,7 @@
 This is the formal grammar for the current version of Parakeet
 ```
 <compound statement> ::= <statement> <eol> | <statement> <eol> <compound statement>
-<statement>          ::= <expression> | <assign> | <id> | <type declaration>
+<statement>          ::= <expression> | <assign> | <id> | <type declaration> | <id> <arguments>
 <expression>         ::= <term> | <expression> "+" <term> | <expression> "-" <term>
 <term>               ::= <pow> | <term> "*" <pow> | <term> "/" <pow> | <term> "%" <pow>
 <pow>                ::= <factor> | <pow> "^" <factor>
@@ -15,7 +15,7 @@ This is the formal grammar for the current version of Parakeet
 <char>               ::= -- Any Unicode Character --
 <alphabetic char>    ::= -- Any Alphabetic Character --
 <assign>             ::= "let" <id> <assign value> | "let" <id> "(" <arguments> ")" <assign value>
-<assign value>       ::= "=" <expression> | "= {" <compound statement> "}"
+<assign value>       ::= "=" <statement> | "= {" <compound statement> "}"
 <id>                 ::= <alphabetic char> <id tail>
 <id tail>            ::= "" | <allowed id char> <id tail>
 <allowed id char>    ::= -- Any Unicode Character excluding : --
