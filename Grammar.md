@@ -14,11 +14,13 @@ This is the formal grammar for the current version of Parakeet
 <num>                ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
 <char>               ::= -- Any Unicode Character --
 <alphabetic char>    ::= -- Any Alphabetic Character --
-<assign>             ::= "let" <id> "=" <expression>
+<assign>             ::= "let" <id> <assign value> | "let" <id> "(" <arguments> ")" <assign value>
+<assign value>       ::= "=" <expression> | "= {" <compound statement> "}"
 <id>                 ::= <alphabetic char> <id tail>
 <id tail>            ::= "" | <allowed id char> <id tail>
 <allowed id char>    ::= -- Any Unicode Character excluding : --
 <eol>                ::= "\n" | ";"
 <type declaration>   ::= <id> ":" <id>
+<arguments>          ::= <type declaration> ", " <arguments> | <type declaration>
 ```
 > [BNF Wikipedia Page](https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form)
